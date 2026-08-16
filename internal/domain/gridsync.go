@@ -51,7 +51,7 @@ func (m SyncMeasurement) Within(t SyncThresholds) error {
 	if d := abs(m.GridFrequencyHz - m.LocalFrequencyHz); d > t.MaxFrequencyDeltaHz {
 		return fmt.Errorf("frequency delta %.3fHz exceeds %.3fHz", d, t.MaxFrequencyDeltaHz)
 	}
-	if d := m.PhaseDeltaDeg; d > t.MaxPhaseDeltaDeg {
+	if d := abs(m.PhaseDeltaDeg); d > t.MaxPhaseDeltaDeg {
 		return fmt.Errorf("phase delta %.2f° exceeds %.2f°", d, t.MaxPhaseDeltaDeg)
 	}
 	return nil
